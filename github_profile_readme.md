@@ -1,4 +1,4 @@
-# 🌌 Hi there, I'm Shashanka Biswas! <img src="https://media.giphy.com/media/12PA1eI8FBqEUM/giphy.gif" width="30">
+# 🌌 Hi there, I'm Shashanka Biswas! 👋
 
 I am an **Aspiring Professional & Tech Enthusiast** passionate about software development, web design, and creative problem-solving. I love leveraging modern technologies and AI tools to build clean, functional, and visually stunning applications.
 
@@ -26,15 +26,6 @@ I am an **Aspiring Professional & Tech Enthusiast** passionate about software de
   <!-- Tools -->
   <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
   <img src="https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visual-studio-code&logoColor=white" alt="VS Code" />
-</p>
-
----
-
-### 📊 GitHub Stats
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Shashanka25&show_icons=true&theme=tokyonight&count_private=true" alt="Shashanka's GitHub Stats" height="195px" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Shashanka25&layout=compact&theme=tokyonight" alt="Top Languages" height="195px" />
 </p>
 
 ---

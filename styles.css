@@ -35,6 +35,12 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px; /* Keeps section titles clear of the fixed navbar */
+}
+
+/* Parts that wait outside the screen to slide in must not widen the page */
+main {
+    overflow-x: clip;
 }
 
 body {
@@ -76,6 +82,14 @@ body {
     transition: width 0.2s, height 0.2s, background-color 0.2s;
 }
 
+/* Touch screens have no pointer to follow */
+@media (hover: none) {
+    .cursor-dot,
+    .cursor-outline {
+        display: none;
+    }
+}
+
 /* Enlarge cursor on clickable elements */
 a:hover ~ .cursor-outline, 
 button:hover ~ .cursor-outline,
@@ -88,7 +102,7 @@ button:hover ~ .cursor-outline,
 /* Add a subtle animated background blob */
 body::before {
     content: '';
-    position: absolute;
+    position: fixed;
     top: -20%;
     left: -10%;
     width: 50vw;
@@ -101,7 +115,7 @@ body::before {
 
 body::after {
     content: '';
-    position: absolute;
+    position: fixed;
     bottom: -20%;
     right: -10%;
     width: 60vw;
@@ -271,6 +285,10 @@ section {
 
 .hamburger {
     display: none;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
     font-size: 1.8rem;
     cursor: pointer;
 }
@@ -587,6 +605,13 @@ section {
     justify-content: center;
     align-items: center;
     gap: 10px;
+}
+
+.form-note {
+    margin-top: 15px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
 }
 
 /* --- Footer --- */
@@ -935,5 +960,9 @@ footer {
     .image-wrapper {
         width: 280px;
         height: 280px;
+    }
+
+    .contact-section {
+        padding: 40px 20px;
     }
 }

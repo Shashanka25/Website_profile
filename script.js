@@ -3,7 +3,7 @@ const hamburger = document.querySelector('.hamburger');
 const navLinks = document.querySelector('.nav-links');
 
 hamburger.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
+    hamburger.setAttribute('aria-expanded', navLinks.classList.toggle('active'));
     // Change icon between bars and times
     const icon = hamburger.querySelector('i');
     if (navLinks.classList.contains('active')) {
@@ -19,6 +19,7 @@ hamburger.addEventListener('click', () => {
 document.querySelectorAll('.nav-links li a').forEach(link => {
     link.addEventListener('click', () => {
         navLinks.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
         const icon = hamburger.querySelector('i');
         icon.classList.remove('fa-times');
         icon.classList.add('fa-bars');
@@ -53,48 +54,6 @@ window.addEventListener('mousemove', function (e) {
         top: `${posY}px`
     }, { duration: 500, fill: "forwards" });
 });
-
-// --- Typing Effect ---
-const textArray = ["Web Designer", "AI Enthusiast", "Frontend Developer", "Problem Solver"];
-let textIndex = 0;
-let charIndex = 0;
-const typingTextElement = document.querySelector('.typing-text');
-let isDeleting = false;
-
-function type() {
-    const currentText = textArray[textIndex];
-    
-    if (isDeleting) {
-        typingTextElement.textContent = currentText.substring(0, charIndex - 1);
-        charIndex--;
-    } else {
-        typingTextElement.textContent = currentText.substring(0, charIndex + 1);
-        charIndex++;
-    }
-
-    let typeSpeed = 100;
-    
-    if (isDeleting) {
-        typeSpeed /= 2;
-    }
-
-    if (!isDeleting && charIndex === currentText.length) {
-        isDeleting = true;
-        typeSpeed = 2000; // Pause at end
-    } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        textIndex = (textIndex + 1) % textArray.length;
-        typeSpeed = 500; // Pause before start
-    }
-
-    setTimeout(type, typeSpeed);
-}
-
-// Start typing effect
-if(typingTextElement) {
-    setTimeout(type, 1000);
-}
-
 
 // --- ScrollReveal Animations ---
 ScrollReveal({
@@ -133,6 +92,7 @@ projectBtns.forEach(btn => {
         // Populate modal
         modalTitle.textContent = title;
         modalImg.src = image;
+        modalImg.alt = title;
         modalDesc.innerHTML = desc;
         
         // Show modal
@@ -141,18 +101,36 @@ projectBtns.forEach(btn => {
     });
 });
 
-// Close modal when clicking close button
-closeBtn.addEventListener('click', () => {
+function closeModal() {
     modal.classList.remove('active');
     document.body.style.overflow = 'auto';
+}
+
+// Close modal with the close button or the Escape key
+closeBtn.addEventListener('click', closeModal);
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
 });
 
 // Close modal when clicking outside content
 modal.addEventListener('click', (e) => {
-    if (e.target === modal) {
-        modal.classList.remove('active');
-        document.body.style.overflow = 'auto';
-    }
+    if (e.target === modal) closeModal();
+});
+
+// --- Contact Form ---
+// There is no server behind this page, so the visitor's own email app sends the message.
+const contactForm = document.querySelector('.contact-form');
+
+contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const field = (id) => document.getElementById(id).value.trim();
+    const mailto = document.querySelector('.contact-info a[href^="mailto:"]').href;
+    const subject = encodeURIComponent(`Message from ${field('name')}`);
+    const body = encodeURIComponent(`${field('message')}\n\n${field('name')}\n${field('email')}`);
+
+    window.location.href = `${mailto}?subject=${subject}&body=${body}`;
+    contactForm.querySelector('.form-note').textContent =
+        `Nothing opened? Write to ${mailto.replace('mailto:', '')}.`;
 });
 
 // --- Typed.js Initialization ---

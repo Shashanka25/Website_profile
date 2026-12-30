@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Profile | AI Built</title>
+    <title>Shashanka Biswas | Personal Profile</title>
+    <meta name="description" content="Personal profile of Shashanka Biswas: skills, projects, experience and contact details.">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
@@ -26,9 +27,9 @@
             <li><a href="#experience">Experience</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
-        <div class="hamburger">
+        <button type="button" class="hamburger" aria-label="Menu" aria-expanded="false">
             <i class="fas fa-bars"></i>
-        </div>
+        </button>
     </nav>
 
     <main>
@@ -193,11 +194,11 @@
                         <a href="mailto:shashankam25@gmail.com" class="contact-link">
                             <i class="fas fa-envelope"></i> shashankam25@gmail.com
                         </a>
-                        <a href="https://www.linkedin.com/in/shashanka-biswas-b09967395" target="_blank"
+                        <a href="https://www.linkedin.com/in/shashanka-biswas-b09967395" target="_blank" rel="noopener"
                             class="contact-link">
                             <i class="fab fa-linkedin"></i> LinkedIn Profile
                         </a>
-                        <a href="https://github.com/Shashanka25" target="_blank" class="contact-link">
+                        <a href="https://github.com/Shashanka25" target="_blank" rel="noopener" class="contact-link">
                             <i class="fab fa-github"></i> GitHub Portfolio
                         </a>
                     </div>
@@ -217,6 +218,7 @@
                             <label for="message">Your Message</label>
                         </div>
                         <button type="submit" class="btn primary-btn submit-btn">Send Message <i class="fas fa-paper-plane"></i></button>
+                        <p class="form-note" role="status">Opens your email app with the message filled in.</p>
                     </form>
                 </div>
             </div>
@@ -228,11 +230,11 @@
     </footer>
 
     <!-- Project Modal -->
-    <div class="modal-overlay" id="project-modal">
+    <div class="modal-overlay" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modal-content glass-panel">
-            <button class="close-modal"><i class="fas fa-times"></i></button>
+            <button class="close-modal" aria-label="Close"><i class="fas fa-times"></i></button>
             <div class="modal-image">
-                <img id="modal-img" src="" alt="Project Image">
+                <img id="modal-img" alt="">
             </div>
             <div class="modal-body">
                 <h2 id="modal-title">Project Title</h2>
@@ -242,7 +244,7 @@
     </div>
 
     <!-- Floating Action Button -->
-    <a href="#contact" class="fab-btn">
+    <a href="#contact" class="fab-btn" aria-label="Contact me">
         <i class="fas fa-comment-dots"></i>
     </a>
 
